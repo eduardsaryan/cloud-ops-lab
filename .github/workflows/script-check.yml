@@ -1,0 +1,19 @@
+name: Script Check
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  scripts:
+    name: Bash syntax
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check scripts
+        run: ./scripts/check-local.sh
